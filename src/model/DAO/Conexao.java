@@ -10,7 +10,7 @@ public class Conexao {
 
     static String url = "jdbc:postgresql://localhost:5432/DBMVC";
     static String usuario = "postgres";
-    static String senha = "908123";
+    static String senha = "postgres";
 
     public Connection conectaBD() {
         try {

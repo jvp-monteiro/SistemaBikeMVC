@@ -4,98 +4,99 @@ package main;
 import model.DTO.BicicletaDTO;
 import java.util.*;
 
-// view do sistema crud para b
+// classe main/view ela interage com o usuario.
 public class SistemaBikeMVC {
 
     public static void main(String[] args) {
 
-        Scanner leitor = new Scanner(System.in,"UTF-8");
-        BicicletaControle controller = new BicicletaControle();
         int opcao = -1;
 
-        while (opcao != 0) {
+        try (Scanner leitor = new Scanner(System.in, "UTF-8")) {
 
-            System.out.println("\n===== SISTEMA DE BIKE =====");
-            System.out.println("1. Cadastrar Bike");
-            System.out.println("2. Listar Bikes");
-            System.out.println("3. Alterar Bike");
-            System.out.println("4. Excluir Bike");
-            System.out.println("0. Sair");
-            System.out.print("Escolha uma opcao: ");
+            BicicletaControle controller = new BicicletaControle();
 
-            opcao = leitor.nextInt();
-            leitor.nextLine();
+            while (opcao != 0) {
 
-            switch (opcao) {
+                System.out.println("\n===== SISTEMA DE BIKE =====");
+                System.out.println("1. Cadastrar Bike");
+                System.out.println("2. Listar Bikes");
+                System.out.println("3. Alterar Bike");
+                System.out.println("4. Excluir Bike");
+                System.out.println("0. Sair");
+                System.out.print("Escolha uma opcao: ");
 
-                case 1:
-                    BicicletaDTO nova = new BicicletaDTO();
+                opcao = leitor.nextInt();
+                leitor.nextLine();
 
-                    System.out.print("Marca: ");
-                    nova.setMarca(leitor.nextLine());
+                switch (opcao) {
 
-                    System.out.print("Modelo: ");
-                    nova.setModelo(leitor.nextLine());
+                    case 1:
+                        BicicletaDTO nova = new BicicletaDTO();
 
-                    System.out.print("Tipo: ");
-                    nova.setTipo(leitor.nextLine());
+                        System.out.print("Marca: ");
+                        nova.setMarca(leitor.nextLine());
 
-                    System.out.print("Preco: ");
-                    nova.setPreco(leitor.nextDouble());
+                        System.out.print("Modelo: ");
+                        nova.setModelo(leitor.nextLine());
 
-                    controller.cadastrar(nova);
-                    break;
+                        System.out.print("Tipo: ");
+                        nova.setTipo(leitor.nextLine());
 
-                case 2:
-                    System.out.println("\n--- Lista de Bikes ---");
-                    List<BicicletaDTO> lista = controller.listar();
+                        System.out.print("Preco: ");
+                        nova.setPreco(leitor.nextDouble());
 
-                    for (BicicletaDTO b : lista) {
-                        System.out.println("ID: " + b.getId()
-                                + " | Marca: " + b.getMarca()
-                                + " | Modelo: " + b.getModelo()
-                                + " | Tipo: " + b.getTipo()
-                                + " | Preco: " + b.getPreco());
-                    }
-                    break;
+                        controller.cadastrar(nova);
+                        break;
 
-                case 3:
-                    BicicletaDTO editada = new BicicletaDTO();
+                    case 2:
+                        System.out.println("\n--- Lista de Bikes ---");
+                        List<BicicletaDTO> lista = controller.listar();
 
-                    System.out.print("ID da bike: ");
-                    editada.setId(leitor.nextInt());
-                    leitor.nextLine();
+                        for (BicicletaDTO b : lista) {
+                            System.out.println("ID: " + b.getId()
+                                    + " | Marca: " + b.getMarca()
+                                    + " | Modelo: " + b.getModelo()
+                                    + " | Tipo: " + b.getTipo()
+                                    + " | Preco: " + b.getPreco());
+                        }
+                        break;
 
-                    System.out.print("Nova Marca: ");
-                    editada.setMarca(leitor.nextLine());
+                    case 3:
+                        BicicletaDTO editada = new BicicletaDTO();
 
-                    System.out.print("Novo Modelo: ");
-                    editada.setModelo(leitor.nextLine());
+                        System.out.print("ID da bike: ");
+                        editada.setId(leitor.nextInt());
+                        leitor.nextLine();
 
-                    System.out.print("Novo Tipo: ");
-                    editada.setTipo(leitor.nextLine());
+                        System.out.print("Nova Marca: ");
+                        editada.setMarca(leitor.nextLine());
 
-                    System.out.print("Novo Preco: ");
-                    editada.setPreco(leitor.nextDouble());
+                        System.out.print("Novo Modelo: ");
+                        editada.setModelo(leitor.nextLine());
 
-                    controller.alterar(editada);
-                    break;
+                        System.out.print("Novo Tipo: ");
+                        editada.setTipo(leitor.nextLine());
 
-                case 4:
-                    System.out.print("ID da bike para excluir: ");
-                    int idExcluir = leitor.nextInt();
-                    controller.excluir(idExcluir);
-                    break;
+                        System.out.print("Novo Preco: ");
+                        editada.setPreco(leitor.nextDouble());
 
-                case 0:
-                    System.out.println("Encerrando sistema...");
-                    break;
+                        controller.alterar(editada);
+                        break;
 
-                default:
-                    System.out.println("Opcao invalida!");
+                    case 4:
+                        System.out.print("ID da bike para excluir: ");
+                        int idExcluir = leitor.nextInt();
+                        controller.excluir(idExcluir);
+                        break;
+
+                    case 0:
+                        System.out.println("Encerrando sistema...");
+                        break;
+
+                    default:
+                        System.out.println("Opcao invalida!");
+                }
             }
-        }
-
-        leitor.close();
+        } 
     }
 }

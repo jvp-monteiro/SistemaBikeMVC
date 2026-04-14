@@ -4,6 +4,7 @@ import model.DAO.BicicletaDAO;
 import model.DTO.BicicletaDTO;
 import java.util.List;
 
+// classse controle onde o view e model se unem.
 public class BicicletaControle {
 
     BicicletaDAO dao = new BicicletaDAO();
